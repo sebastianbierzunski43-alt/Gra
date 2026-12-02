@@ -2,7 +2,7 @@
 if(window.__p4)return;window.__p4=1;
 const K='brawlArenaSave2',K1='brawlArenaSave1';
 const UP=[20,30,50,80,120,180],GC=150,SC=250,GREQ=3,SREQ=5,MAXL=7;
-const REQ={colt:0,shelly:0,poco:16,bull:40,brock:80,leon:130,crow:190,spike:260,dynamike:350,pam:60,rico:100,piper:150,primo:200,kostka:250};
+const REQ={colt:0,shelly:0,poco:16,bull:40,brock:80,leon:130,crow:190,spike:260,dynamike:350,pam:60,rico:100,piper:150,primo:200,kostka:250,nita:30,stu:170,darryl:230,carl:300,frank:400};
 let SV={coins:100,lv:{},g:{},s:{}};
 try{const o=JSON.parse(localStorage.getItem(K)||'null');if(o)SV=Object.assign(SV,o);}catch(e){}
 SV.lv=SV.lv||{};SV.g=SV.g||{};SV.s=SV.s||{};
