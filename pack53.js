@@ -91,4 +91,31 @@
     });
 
     window.addEventListener('pagehide', () => music.pause());
+    // OBSŁUGA PAUZY I MENU
+
+const oldPauseGame = pauseGame;
+
+pauseGame = function () {
+    oldPauseGame.apply(this, arguments);
+
+    riding = false;
+    music.pause();
+};
+
+// WZNÓW
+document.getElementById('resume').addEventListener('click', () => {
+    if (onKukirin()) {
+        syncMusic();
+    }
+});
+
+// MENU
+function stopKukirinMusic() {
+    riding = false;
+    music.pause();
+    roundNeedsStart = true;
+}
+
+document.getElementById('quit').addEventListener('click', stopKukirinMusic);
+document.getElementById('tomenu').addEventListener('click', stopKukirinMusic);
 })();
