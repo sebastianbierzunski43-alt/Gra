@@ -14,18 +14,25 @@ const wallAt=(x,y)=>{
 function drawWall(x,y){
  const c=G.A.c,edge=G.grid[y][x]===4,px=x*TS,ty=y*TS-H;
  const top=edge?c.edge:c.wall,side=edge?c.edgeD:c.wallD;
+ const up=wallAt(x,y-1),dn=wallAt(x,y+1),lf=wallAt(x-1,y),rt=wallAt(x+1,y);
  ctx.lineJoin='round';ctx.lineWidth=3;ctx.strokeStyle='#14102b';
- ctx.fillStyle=side;ctx.fillRect(px,ty+TS,TS,H+1);
- ctx.fillStyle='rgba(0,0,0,.2)';
- ctx.fillRect(px,ty+TS+H*.5,TS,2);
- ctx.fillRect(px+TS*.5-1,ty+TS,2,H*.5);
- ctx.fillRect(px+TS*.25-1,ty+TS+H*.5,2,H*.5);
- ctx.fillRect(px+TS*.75-1,ty+TS+H*.5,2,H*.5);
- ctx.strokeRect(px,ty+TS,TS,H);
- ctx.fillStyle=top;rr(ctx,px,ty,TS,TS,6);ctx.fill();
- ctx.fillStyle='rgba(255,255,255,.3)';ctx.fillRect(px+6,ty+5,TS-12,4);
- ctx.fillStyle='rgba(0,0,0,.1)';ctx.fillRect(px+5,ty+TS-12,TS-10,7);
- rr(ctx,px,ty,TS,TS,6);ctx.stroke();
+ if(!dn){
+  ctx.fillStyle=side;ctx.fillRect(px,ty+TS,TS+.5,H+.5);
+  ctx.fillStyle='rgba(0,0,0,.2)';
+  ctx.fillRect(px,ty+TS+H*.5,TS+.5,2);
+  ctx.fillRect(px+TS*.5-1,ty+TS,2,H*.5);
+  ctx.fillRect(px+TS*.25-1,ty+TS+H*.5,2,H*.5);
+  ctx.fillRect(px+TS*.75-1,ty+TS+H*.5,2,H*.5);
+ }
+ ctx.fillStyle=top;ctx.fillRect(px,ty,TS+.5,TS+.5);
+ if(!up){ctx.fillStyle='rgba(255,255,255,.28)';ctx.fillRect(px+(lf?0:5),ty+4,TS-(lf?0:5)-(rt?0:5)+.5,4);}
+ if(!dn){ctx.fillStyle='rgba(0,0,0,.1)';ctx.fillRect(px,ty+TS-9,TS+.5,9);}
+ ctx.beginPath();
+ if(!up){ctx.moveTo(px,ty);ctx.lineTo(px+TS,ty);}
+ if(!lf){ctx.moveTo(px,ty);ctx.lineTo(px,ty+TS+(dn?0:H));}
+ if(!rt){ctx.moveTo(px+TS,ty);ctx.lineTo(px+TS,ty+TS+(dn?0:H));}
+ if(!dn){ctx.moveTo(px,ty+TS);ctx.lineTo(px+TS,ty+TS);ctx.moveTo(px,ty+TS+H);ctx.lineTo(px+TS,ty+TS+H);}
+ ctx.stroke();
 }
 function flush(limit){
  while(ri<RW.length&&RW[ri].b<=limit){
@@ -44,20 +51,21 @@ drawTiles=function(cx,cy,vw,vh){
  const x0=Math.max(0,(cx/TS|0)-1),x1=Math.min(COLS-1,((cx+vw)/TS|0)+1);
  const y0=Math.max(0,cy/TS|0),y1=Math.min(ROWS-1,((cy+vh)/TS|0)+1);
  RW=[];ri=0;
+ const bu=[];
  ctx.save();
+ ctx.fillStyle='rgba(10,5,40,.24)';ctx.beginPath();
  for(let y=y0;y<=y1;y++){
   const xs=[];
   for(let x=x0;x<=x1;x++){
-   if(wallAt(x,y)){
-    xs.push(x);
-    ctx.fillStyle='rgba(10,5,40,.24)';ctx.fillRect(x*TS+9,y*TS+11,TS,TS);
-   }else if(g[y][x]===2){
-    ctx.fillStyle='rgba(10,5,40,.22)';
-    ctx.beginPath();ctx.ellipse(x*TS+TS/2+5,y*TS+TS-8,24,9,0,0,7);ctx.fill();
-   }
+   if(wallAt(x,y)){xs.push(x);ctx.rect(x*TS+9,y*TS+11,TS,TS);}
+   else if(g[y][x]===2)bu.push([x,y]);
   }
   if(xs.length)RW.push({y:y,b:(y+1)*TS,xs:xs});
  }
+ ctx.fill();
+ ctx.fillStyle='rgba(10,5,40,.22)';ctx.beginPath();
+ for(const p of bu){const ex=p[0]*TS+TS/2+5,ey=p[1]*TS+TS-8;ctx.moveTo(ex+24,ey);ctx.ellipse(ex,ey,24,9,0,0,7);}
+ ctx.fill();
  ctx.restore();
 };
 
