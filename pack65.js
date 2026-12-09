@@ -1,7 +1,7 @@
 (function(){
 if(window.__p65)return;window.__p65=1;
 const START=new Date(2026,11,18,0,0,0).getTime(),DAYS=24,END=START+DAYS*86400000;
-const FORCE=true; /* true = test przed 18 grudnia */
+const FORCE=false; /* true = test przed 18 grudnia */
 const KT='brawlXmasTheme1',KI='brawlXmasIntro1',KA='brawlAdvent1',KB='brawlBoxes1',K3='brawlArenaSave3';
 const jget=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')||d;}catch(e){return d;}};
 const cheat=()=>localStorage.getItem('brawlCheatOn')==='1';
