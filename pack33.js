@@ -2,7 +2,7 @@
 if(window.__p33)return;window.__p33=1;
 const KS='brawlTrRoad1',K1='brawlArenaSave1',K3='brawlArenaSave3';
 const jget=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')||d;}catch(e){return d;}};
-const REQ={poco:16,bull:40,brock:80,leon:130,crow:190,spike:260,dynamike:350,pam:60,rico:100,piper:150,primo:200,kostka:250,nita:30,stu:170,darryl:230,carl:300,frank:400};
+const REQ={poco:16,bull:40,brock:80,leon:130,crow:190,spike:260,dynamike:350,pam:60,rico:100,piper:150,primo:200,kostka:250,nita:30,stu:170,darryl:230,carl:300,frank:400,napoleon:750};
 const SKN=['','Złoty','Neon','Mroczny','Cukierkowy','Lodowy'];
 const R=[
 {t:10,c:50},{t:20,p:500},{t:30,c:80},{t:50,e:'🔥'},{t:70,c:100},{t:90,p:500},{t:120,c:120},
