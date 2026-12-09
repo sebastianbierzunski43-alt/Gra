@@ -2,7 +2,7 @@
 if(window.__p64)return;window.__p64=1;
 const SID=1,START=new Date(2026,11,8,0,0,0).getTime(),END=START+20*86400000;
 const FORCE=false; /* true = test po zakończeniu sezonu */
-const PER=1000,MAXL=30,PRICE=800,PTS=[800,550,350];
+const PER=1000,MAXL=30,PRICE=800,PTS=[800,550,350],EXN=2000;
 const K='brawlPass2',KS='brawlSeasonSkins1',KB='brawlBoxes1',K3='brawlArenaSave3';
 const SKN=['Brak','Cyber Wizjer','Glitch','Hologram'];
 const SRC=['','darmowy poziom 10','premium poziom 12','premium poziom 22'];
@@ -21,11 +21,12 @@ const PREM=[
 {b:'b'},{c:350},{b:'b'},{e:'🏆'},{c:400},
 {b:'b'},{s:3},{c:450},{b:'b'},{c:500},
 {b:'b'},{e:'💪'},{c:600},{b:'b'},{c:1000,b:'b',e:'🥳'}];
+const XR=i=>{const k=i%5;return k===0?{c:100}:k===1?{b:'a'}:k===2?{c:150}:k===3?{c:75,b:'a'}:{b:'m'};};
 const jget=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')||d;}catch(e){return d;}};
 const cheat=()=>localStorage.getItem('brawlCheatOn')==='1';
-let SV={sid:SID,pts:0,cl:{},pr:{},prem:0};
+let SV={sid:SID,pts:0,cl:{},pr:{},prem:0,xc:0};
 {const o=jget(K,null);if(o&&o.sid===SID)SV=Object.assign(SV,o);}
-SV.cl=SV.cl||{};SV.pr=SV.pr||{};
+SV.cl=SV.cl||{};SV.pr=SV.pr||{};SV.xc=SV.xc|0;
 let SS={own:[],eq:0};
 {const o=jget(KS,null);if(o)SS=Object.assign(SS,o);}
 if(!Array.isArray(SS.own))SS.own=[];
@@ -34,12 +35,15 @@ const saveS=()=>{try{localStorage.setItem(KS,JSON.stringify(SS));}catch(e){}};
 const act=()=>FORCE||(Date.now()>=START&&Date.now()<END);
 const pre=()=>!FORCE&&Date.now()<START;
 const lvl=()=>Math.min(MAXL,Math.floor(SV.pts/PER));
+const xAv=()=>Math.max(0,Math.floor((SV.pts-MAXL*PER)/EXN));
 const daysLeft=()=>Math.max(1,Math.ceil((END-Date.now())/86400000));
 const el=(t,css,txt,par)=>{const x=document.createElement(t);if(css)x.style.cssText=css;if(txt!=null)x.textContent=txt;if(par)par.appendChild(x);return x;};
-
 const tsEl=el('div','position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:320;background:rgba(0,0,0,.9);color:#fff;font:700 14px Arial,sans-serif;padding:8px 14px;border-radius:12px;display:none;text-align:center;max-width:80vw','',document.body);
 let tT=0;
 function toast(s){tsEl.textContent=s;tsEl.style.display='block';clearTimeout(tT);tT=setTimeout(()=>{tsEl.style.display='none';},2800);}
+
+/* ---------- API DLA INNYCH PLIKÓW (zastępuje stary karnet) ---------- */
+window.__PASS={add:n=>{if(!act()||cheat()||!(n>0))return;SV.pts=Math.min(1e7,SV.pts+Math.floor(n));save();refreshBtn();}};
 
 /* ---------- SKINY SEZONOWE ---------- */
 const _db=drawBrawler;
@@ -86,20 +90,32 @@ drawBrawler=function(c,x,y,d,ang,o){
 /* ---------- NAGRODY ---------- */
 function giveBox(k){const o=jget(KB,{a:0,m:0,b:0});o[k]=(o[k]|0)+1;try{localStorage.setItem(KB,JSON.stringify(o));}catch(e){}}
 function givePin(e){const o=jget(K3,{});o.pins=o.pins||[];if(o.pins.indexOf(e)<0)o.pins.push(e);try{localStorage.setItem(K3,JSON.stringify(o));}catch(x){}}
-function claim(tr,n,quiet){
- const arr=tr==='f'?FREE:PREM,store=tr==='f'?SV.cl:SV.pr,r=arr[n-1];
- if(store[n])return false;
+function gate(quiet){
  if(!act()){if(!quiet)toast(pre()?'Sezon jeszcze się nie zaczął':'Sezon się zakończył');return false;}
  if(cheat()){if(!quiet)toast('Wyłącz kod Quorek, żeby odbierać nagrody');return false;}
+ if(!window.__COIN){if(!quiet)toast('Brakuje linijki window.__COIN w pack4.js');return false;}
+ return true;
+}
+function claim(tr,n,quiet){
+ const arr=tr==='f'?FREE:PREM,store=tr==='f'?SV.cl:SV.pr,r=arr[n-1];
+ if(store[n]||!gate(quiet))return false;
  if(lvl()<n){if(!quiet)toast('Poziom '+n+' jeszcze zablokowany');return false;}
  if(tr==='p'&&!SV.prem){if(!quiet)toast('Najpierw kup Premium');return false;}
- if(r.c&&!window.__COIN){if(!quiet)toast('Brakuje linijki window.__COIN w pack4.js');return false;}
  let rl=false;
  if(r.c)window.__COIN.add(r.c);
  if(r.b){giveBox(r.b);rl=true;}
  if(r.e){givePin(r.e);rl=true;}
  if(r.s&&SS.own.indexOf(r.s)<0){SS.own.push(r.s);saveS();}
  store[n]=1;save();
+ return rl?'reload':true;
+}
+function claimEx(quiet){
+ const av=xAv();
+ if(SV.xc>=av){if(!quiet)toast('Brak bonusów do odebrania');return false;}
+ if(!gate(quiet))return false;
+ let rl=false;
+ for(let i=SV.xc;i<av;i++){const r=XR(i);if(r.c)window.__COIN.add(r.c);if(r.b){giveBox(r.b);rl=true;}}
+ SV.xc=av;save();
  return rl?'reload':true;
 }
 function lbl(r){
@@ -110,18 +126,17 @@ function lbl(r){
  if(r.s)a.push('🎨 '+SKN[r.s]);
  return a;
 }
-function one(tr,n){
- const x=claim(tr,n);
- if(x==='reload'){alert('Nagroda odebrana! Gra się teraz odświeży.');location.reload();}
- else if(x){toast('Odebrano nagrodę!');render();}
+function done(x){
+ if(x==='reload'){alert('Nagroda odebrana! Gra się teraz odświeży.');location.reload();return true;}
+ if(x){toast('Odebrano nagrodę!');render();refreshBtn();}
+ return false;
 }
 function claimAll(){
  let any=false,rl=false;
- for(let n=1;n<=lvl();n++){
-  for(const tr of['f','p']){const x=claim(tr,n,true);if(x)any=true;if(x==='reload')rl=true;}
- }
+ for(let n=1;n<=lvl();n++)for(const tr of['f','p']){const x=claim(tr,n,true);if(x)any=true;if(x==='reload')rl=true;}
+ const xe=claimEx(true);if(xe)any=true;if(xe==='reload')rl=true;
  if(rl){alert('Nagrody odebrane! Gra się teraz odświeży.');location.reload();return;}
- toast(any?'Odebrano wszystkie nagrody!':'Brak nagród do odebrania');render();
+ toast(any?'Odebrano wszystkie nagrody!':'Brak nagród do odebrania');render();refreshBtn();
 }
 function buyPrem(){
  if(!act())return toast(pre()?'Sezon jeszcze się nie zaczął':'Sezon się zakończył');
@@ -150,35 +165,40 @@ sc.addEventListener('touchmove',e=>e.stopPropagation(),{passive:true});
 const W2=el('div','width:100%;max-width:960px;display:flex;flex-direction:column;gap:8px;flex:none','',sc);
 const NEON='font:900 min(4vh,15px) "Arial Black",Impact,sans-serif;color:#19e6ff;text-shadow:0 0 8px #19e6ff';
 function card(tr,n,par){
- const r=(tr==='f'?FREE:PREM)[n-1],done=!!(tr==='f'?SV.cl:SV.pr)[n],reached=lvl()>=n,okp=tr==='f'||!!SV.prem;
- const can=!done&&reached&&okp&&act();
+ const r=(tr==='f'?FREE:PREM)[n-1],dn=!!(tr==='f'?SV.cl:SV.pr)[n],reached=lvl()>=n,okp=tr==='f'||!!SV.prem;
+ const can=!dn&&reached&&okp&&act();
  const d=el('div','',null,par);
- d.className='cyr '+tr+(can?' can':'')+(done?' dn':'')+(!done&&(!reached||!okp)?' lk':'');
- const parts=lbl(r);
- parts.forEach(p=>el('div','',p,d));
- el('div','font-weight:900',done?'✔ ODEBRANO':can?'ODBIERZ':(!okp?'🔒 PREMIUM':'🔒'),d);
- d.onclick=()=>one(tr,n);
+ d.className='cyr '+tr+(can?' can':'')+(dn?' dn':'')+(!dn&&(!reached||!okp)?' lk':'');
+ lbl(r).forEach(p=>el('div','',p,d));
+ el('div','font-weight:900',dn?'✔ ODEBRANO':can?'ODBIERZ':(!okp?'🔒 PREMIUM':'🔒'),d);
+ d.onclick=()=>done(claim(tr,n));
 }
 function render(){
  if(!sc.classList.contains('on'))return;
  W2.innerHTML='';
- const L=lvl(),rem=L>=MAXL?PER:SV.pts%PER;
+ const L=lvl(),maxed=L>=MAXL,rem=maxed?(SV.pts-MAXL*PER)%EXN:SV.pts%PER,den=maxed?EXN:PER;
  const bar=el('div','display:flex;align-items:center;gap:8px',null,W2);
  const back=el('button','','◀',bar);back.className='btn red small';back.onclick=()=>{state='menu';show('menu');};
- el('div','font:900 min(5.6vh,22px) "Arial Black",Impact,sans-serif;color:#19e6ff;text-shadow:0 0 10px #19e6ff,2px 2px 0 #14102b','🌃 CYBER PASS • SEZON '+SID,bar);
- el('div','margin-left:auto;font:900 min(4.4vh,17px) "Arial Black",Impact,sans-serif;color:#ffd93b','Poziom '+L+'/'+MAXL,bar);
+ el('div','font:900 min(5.6vh,22px) "Arial Black",Impact,sans-serif;color:#19e6ff;text-shadow:0 0 10px #19e6ff,2px 2px 0 #14102b','🌃 KARNET • CYBER PASS',bar);
+ el('div','margin-left:auto;font:900 min(4.4vh,17px) "Arial Black",Impact,sans-serif;color:#ffd93b',maxed?'Poziom '+MAXL+'/'+MAXL+' ∞':'Poziom '+L+'/'+MAXL,bar);
  const pb=el('div','height:14px;background:#14102b;border-radius:8px;border:2px solid #19e6ff;overflow:hidden',null,W2);
- el('i','display:block;height:100%;width:'+Math.round(rem/PER*100)+'%;background:linear-gradient(90deg,#19e6ff,#ff2bd6)','',pb);
+ el('i','display:block;height:100%;width:'+Math.round(rem/den*100)+'%;background:linear-gradient(90deg,#19e6ff,#ff2bd6)','',pb);
  let info;
  if(pre())info='Sezon startuje 8 grudnia.';
  else if(act())info='Koniec sezonu za '+daysLeft()+' dni • punkty tylko za miejsca 1-3 (1.: '+PTS[0]+', 2.: '+PTS[1]+', 3.: '+PTS[2]+')';
  else info='Sezon zakończony. Zdobyte skiny zostają.';
- el('div','font:700 min(3.4vh,13px) Arial,sans-serif;color:#fff;text-align:center',info+(L<MAXL?' • do poziomu '+(L+1)+': '+(PER-rem)+' pkt':''),W2);
+ el('div','font:700 min(3.4vh,13px) Arial,sans-serif;color:#fff;text-align:center',info+(maxed?' • bonus co '+EXN+' pkt: jeszcze '+(EXN-rem)+' pkt':' • do poziomu '+(L+1)+': '+(PER-rem)+' pkt'),W2);
  const row=el('div','display:flex;gap:8px;flex-wrap:wrap;justify-content:center',null,W2);
  if(!SV.prem){const b=el('button','',null,row);b.className='btn green small';b.textContent='💎 KUP PREMIUM 🪙'+PRICE;b.onclick=buyPrem;}
  else el('div',NEON,'💎 PREMIUM AKTYWNY',row);
  const ca=el('button','',null,row);ca.className='btn blue small';ca.textContent='ODBIERZ WSZYSTKO';ca.onclick=claimAll;
- /* skiny */
+ if(maxed){
+  const bx=el('div','border:3px solid #ffd93b;border-radius:12px;background:rgba(0,0,0,.4);padding:8px;display:flex;flex-direction:column;gap:6px;align-items:center',null,W2);
+  el('div','font:900 min(4vh,15px) "Arial Black",Impact,sans-serif;color:#ffd93b','♾️ NAGRODY BONUSOWE co '+EXN+' pkt (bez limitu)',bx);
+  const av=xAv()-SV.xc;
+  el('div','font:700 min(3.4vh,13px) Arial,sans-serif;color:#fff;text-align:center','Odebrane: '+SV.xc+' • do odbioru: '+Math.max(0,av)+' • następna nagroda: '+lbl(XR(SV.xc+Math.max(0,av))).join(' + '),bx);
+  if(av>0){const b=el('button','',null,bx);b.className='btn green small';b.textContent='ODBIERZ BONUSY ('+av+')';b.onclick=()=>done(claimEx());}
+ }
  el('div',NEON,'SKINY SEZONOWE (dla postaci, którą grasz)',W2);
  const sk=el('div','display:flex;gap:8px;overflow-x:auto;padding:2px',null,W2);
  const br=BR[Math.max(0,Math.min(BR.length-1,sel|0))];
@@ -192,7 +212,6 @@ function render(){
   el('div','font-size:min(2.8vh,10px);color:'+(eq?'#14102b':'#ffd93b'),eq?'✔ WYBRANY':own?'WYBIERZ':'🔒 '+SRC[s],d);
   d.onclick=()=>{if(!own)return toast('Zdobądź go w karnecie: '+SRC[s]);SS.eq=s;saveS();render();};
  }
- /* tory */
  el('div','font:700 min(3.2vh,12px) Arial,sans-serif;color:#fff;opacity:.85','Górny rząd: darmowy tor • dolny rząd: Premium (fioletowy)',W2);
  const tr=el('div','',null,W2);tr.className='cyt';
  for(let n=1;n<=MAXL;n++){
@@ -216,24 +235,27 @@ showResult=function(){
    const place=(G.sd||G.sdc)?Math.max(1,G.place|0):(G.winner===P.team?1:2);
    const p=PTS[place-1]||0;
    if(p>0){
-    const before=lvl();
-    SV.pts=Math.min(MAXL*PER,SV.pts+p);save();
-    rpt.textContent='🌃 +'+p+' pkt Cyber Pass ('+place+'. miejsce)'+(lvl()>before?' • NOWY POZIOM '+lvl()+'!':'');
-   }else rpt.textContent='🌃 Cyber Pass: punkty tylko za miejsca 1-3';
+    const before=lvl(),bx=xAv();
+    SV.pts=Math.min(1e7,SV.pts+p);save();
+    rpt.textContent='🌃 +'+p+' pkt karnetu ('+place+'. miejsce)'+(lvl()>before?' • NOWY POZIOM '+lvl()+'!':'')+(xAv()>bx?' • BONUS DO ODBIORU!':'');
+   }else rpt.textContent='🌃 Karnet: punkty tylko za miejsca 1-3';
    refreshBtn();
   }
  }catch(e){}
 };
 
-/* ---------- PRZYCISK W MENU ---------- */
+/* ---------- PRZYCISK W MENU (miejsce starego KARNET) ---------- */
 const mb=el('button','','',null);mb.className='btn blue small tl';
 function refreshBtn(){
  let can=0;
- if(act())for(let n=1;n<=lvl();n++){if(!SV.cl[n])can++;if(SV.prem&&!SV.pr[n])can++;}
- mb.textContent='🌃 CYBER PASS'+(can?'!':'');
+ if(act()){
+  for(let n=1;n<=lvl();n++){if(!SV.cl[n])can++;if(SV.prem&&!SV.pr[n])can++;}
+  can+=Math.max(0,xAv()-SV.xc);
+ }
+ mb.textContent='🌃 KARNET Lv'+lvl()+(can?' ('+can+' do odbioru)':'');
  mb.style.display=(!act()&&!FORCE&&Date.now()>=END&&!SS.own.length)?'none':'';
 }
-const ref=[...document.querySelectorAll('#menu .btn')].find(x=>/ALEJA|ULEPSZENIA|SKINY|KARNET|PROFIL|TRYBY|SKRZYNKI|RANKING|QUOREK/.test(x.textContent));
+const ref=[...document.querySelectorAll('#menu .btn')].find(x=>/ALEJA|ULEPSZENIA|SKINY|PROFIL|TRYBY|SKRZYNKI|RANKING|QUOREK/.test(x.textContent));
 (ref?ref.parentElement:document.getElementById('menu')).appendChild(mb);
 mb.onclick=()=>{state='select';show('cyb');render();};
 refreshBtn();setInterval(refreshBtn,60000);
