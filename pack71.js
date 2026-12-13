@@ -3,7 +3,7 @@ if(window.__p71)return;window.__p71=1;
 const KG='brawlGuitar1';
 const jget=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')||d;}catch(e){return d;}};
 let SV=Object.assign({style:0,stars:{}},jget(KG,{}));
-SV.stars=SV.stars||{};SV.style=Math.max(0,Math.min(4,SV.style|0));
+SV.stars=SV.stars||{};SV.style=Math.max(0,Math.min(14,SV.style|0));
 const save=()=>{try{localStorage.setItem(KG,JSON.stringify(SV));}catch(e){}};
 const el=(t,css,txt,par)=>{const x=document.createElement(t);if(css)x.style.cssText=css;if(txt!=null)x.textContent=txt;if(par)par.appendChild(x);return x;};
 const OPEN=[35,40,45,50,55,59,64];
@@ -47,6 +47,7 @@ function pluck(m){
  try{
   if(AC.state==='suspended')AC.resume();
   const o=out(),t=AC.currentTime,st=SV.style,f=mtof(m);
+    if(st>4){if(window.__GUI_X)window.__GUI_X(AC,o,t,m,f,st);return;}
   if(st===0||st===2){
    const s=AC.createBufferSource();s.buffer=ks(m,st===0?.996:.99,1.8);
    const g=AC.createGain();g.gain.value=st===0?1:.9;
@@ -286,4 +287,5 @@ function patch(force){
 }
 if(grid){new MutationObserver(()=>patch(false)).observe(grid,{childList:true});patch(false);}
 vis();
+ window.__GUI={MEL:MEL,STY:STY,SV:SV,save:save,lab:lab,pluck:pluck};
 })();
