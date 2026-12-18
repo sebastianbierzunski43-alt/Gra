@@ -2,7 +2,7 @@
 if(window.__p64)return;window.__p64=1;
 const SID=1,START=new Date(2026,11,8,0,0,0).getTime(),END=START+20*86400000;
 const FORCE=false; /* true = test po zakończeniu sezonu */
-const PER=1000,MAXL=30,PRICE=800,PTS=[800,550,350],EXN=2000;
+const PER=1000,MAXL=30,PRICE=8000,GEMP=240,PTS=[800,550,350],EXN=2000;
 const K='brawlPass2',KS='brawlSeasonSkins1',KB='brawlBoxes1',K3='brawlArenaSave3';
 const SKN=['Brak','Cyber Wizjer','Glitch','Hologram'];
 const SRC=['','darmowy poziom 10','premium poziom 12','premium poziom 22'];
@@ -142,10 +142,12 @@ function buyPrem(){
  if(!act())return toast(pre()?'Sezon jeszcze się nie zaczął':'Sezon się zakończył');
  if(cheat())return toast('Wyłącz kod Quorek, żeby kupować');
  if(SV.prem)return;
+ const ok=()=>{SV.prem=1;save();toast('Premium odblokowane!');render();};
+ if(window.__GEM&&window.__GEM.payPrem)return window.__GEM.payPrem(PRICE,GEMP,ok);
  if(!window.__COIN)return toast('Brakuje linijki window.__COIN w pack4.js');
  if(window.__COIN.get()<PRICE)return toast('Za mało monet! Masz 🪙'+window.__COIN.get());
  if(!confirm('Kupić Premium za '+PRICE+' monet? Odblokuje drugi tor nagród w tym sezonie.'))return;
- window.__COIN.add(-PRICE);SV.prem=1;save();toast('Premium odblokowane!');render();
+ window.__COIN.add(-PRICE);ok();
 }
 
 /* ---------- EKRAN ---------- */
@@ -189,7 +191,7 @@ function render(){
  else info='Sezon zakończony. Zdobyte skiny zostają.';
  el('div','font:700 min(3.4vh,13px) Arial,sans-serif;color:#fff;text-align:center',info+(maxed?' • bonus co '+EXN+' pkt: jeszcze '+(EXN-rem)+' pkt':' • do poziomu '+(L+1)+': '+(PER-rem)+' pkt'),W2);
  const row=el('div','display:flex;gap:8px;flex-wrap:wrap;justify-content:center',null,W2);
- if(!SV.prem){const b=el('button','',null,row);b.className='btn green small';b.textContent='💎 KUP PREMIUM 🪙'+PRICE;b.onclick=buyPrem;}
+ if(!SV.prem){const b=el('button','',null,row);b.className='btn green small';b.textContent='💎 KUP PREMIUM 🪙'+PRICE+' / '+GEMP+' 💎';b.onclick=buyPrem;}
  else el('div',NEON,'💎 PREMIUM AKTYWNY',row);
  const ca=el('button','',null,row);ca.className='btn blue small';ca.textContent='ODBIERZ WSZYSTKO';ca.onclick=claimAll;
  if(maxed){
