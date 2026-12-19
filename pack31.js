@@ -63,7 +63,7 @@ function auto(){
 }
 const idx=()=>pick==='auto'?auto():Math.max(0,Math.min(4,+pick));
 function sched(){
- if(!AC||!on||AC.state!=='running')return;
+  if(!AC||!on||window.__BBX||window.__DUCK||window.__DUCK2||AC.state!=='running')return;
  ens();
  const i=idx(),T=TRK[i];
  if(i!==cur){cur=i;stp=0;next=AC.currentTime+.1;}
