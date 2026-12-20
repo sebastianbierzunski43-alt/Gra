@@ -126,4 +126,5 @@ const ref=[...document.querySelectorAll('#menu .btn')].find(x=>/ALEJA|ULEPSZENIA
 function upd(){mb.textContent='📦 SKRZYNKI ('+total()+')';}
 mb.onclick=()=>{state='select';show('boxes');render();};
 upd();
+ window.__BOX={get SV(){return SV;},save:save,upd:upd};
 })();
