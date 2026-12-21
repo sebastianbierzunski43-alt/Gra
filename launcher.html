@@ -5,6 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Quorek Launcher</title>
+
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%}
@@ -17,13 +18,15 @@ body{background:radial-gradient(circle at 20% 0,#3a2a9a 0,#1b1140 45%,#0d0824 10
 .gi.sel{background:linear-gradient(90deg,rgba(255,217,59,.25),rgba(255,255,255,.05));border-color:#ffd93b}
 .gi.soon{opacity:.45;cursor:default}
 .gi .ic{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
-.gi .nm{font-weight:800;font-size:14px}.gi .sb{font-size:11px;opacity:.7}
+.gi .nm{font-weight:800;font-size:14px}
+.gi .sb{font-size:11px;opacity:.7}
 #main{flex:1;min-width:0;overflow:auto;padding:18px 22px;display:flex;flex-direction:column;gap:16px}
 .hero{border-radius:22px;padding:26px;border:3px solid rgba(255,255,255,.14);position:relative;overflow:hidden;min-height:230px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;box-shadow:0 14px 40px rgba(0,0,0,.45)}
 .hero:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 10%,rgba(255,255,255,.25),transparent 55%)}
 .hero>*{position:relative}
 .big{font:900 46px/1.05 "Arial Black",Impact,sans-serif;text-shadow:0 4px 0 rgba(0,0,0,.35)}
-.tags{display:flex;gap:6px;flex-wrap:wrap}.tag{background:rgba(0,0,0,.35);border-radius:20px;padding:3px 11px;font-size:12px;font-weight:700}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{background:rgba(0,0,0,.35);border-radius:20px;padding:3px 11px;font-size:12px;font-weight:700}
 .desc{max-width:620px;font-size:14px;line-height:1.5;opacity:.95}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .btn{border:0;border-radius:14px;padding:12px 22px;font:900 16px "Arial Black",Impact,sans-serif;color:#fff;cursor:pointer;text-shadow:0 2px 0 rgba(0,0,0,.35);box-shadow:0 5px 0 rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.4);transition:transform .08s}
@@ -35,41 +38,56 @@ body{background:radial-gradient(circle at 20% 0,#3a2a9a 0,#1b1140 45%,#0d0824 10
 .card{background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.1);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
 .card h3{margin:0 0 4px;font:900 14px "Arial Black",Impact,sans-serif;color:#ffd93b;letter-spacing:.05em}
 .news{border-left:4px solid #5aa9ff;background:rgba(0,0,0,.25);border-radius:8px;padding:8px 10px}
-.news b{display:block;font-size:14px}.news small{opacity:.7;font-size:11px}.news p{margin:4px 0 0;font-size:13px;line-height:1.4;white-space:pre-line}
-.kv{display:flex;justify-content:space-between;font-size:13px;gap:10px}.kv span:first-child{opacity:.7}
+.news b{display:block;font-size:14px}
+.news small{opacity:.7;font-size:11px}
+.news p{margin:4px 0 0;font-size:13px;line-height:1.4;white-space:pre-line}
+.kv{display:flex;justify-content:space-between;font-size:13px;gap:10px}
+.kv span:first-child{opacity:.7}
 #modal{position:fixed;inset:0;background:rgba(5,3,20,.8);display:none;align-items:center;justify-content:center;z-index:9;padding:12px}
 #box{background:#241a5a;border:3px solid #14102b;border-radius:18px;padding:18px;width:min(92vw,440px);display:flex;flex-direction:column;gap:12px}
 .opt{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(255,255,255,.07);border-radius:10px;padding:9px 12px;font-size:14px}
 .sw{width:46px;height:26px;border-radius:13px;background:#566;position:relative;cursor:pointer;flex:none}
 .sw:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .15s}
-.sw.on{background:#2fbf4a}.sw.on:after{left:23px}
+.sw.on{background:#2fbf4a}
+.sw.on:after{left:23px}
 .gear{position:absolute;top:12px;right:14px;z-index:2;background:rgba(0,0,0,.4);border:0;color:#fff;font-size:20px;width:40px;height:40px;border-radius:50%;cursor:pointer}
-@media(max-width:700px){body{flex-direction:column}#side{width:100%;flex-direction:row;overflow-x:auto;border-right:0;border-bottom:2px solid rgba(255,255,255,.08);padding:8px}.logo{display:none}.gi{flex:none}.cols{grid-template-columns:1fr}.big{font-size:32px}}
+@media(max-width:700px){
+body{flex-direction:column}
+#side{width:100%;flex-direction:row;overflow-x:auto;border-right:0;border-bottom:2px solid rgba(255,255,255,.08);padding:8px}
+.logo{display:none}
+.gi{flex:none}
+.cols{grid-template-columns:1fr}
+.big{font-size:32px}
+}
 </style>
 </head>
-<body>
 
+<body>
 <div id="side">
-<div class="logo">QUOREK<small>LAUNCHER</small></div>
-<div id="list" style="display:flex;flex-direction:column;gap:8px"></div>
+  <div class="logo">QUOREK<small>LAUNCHER</small></div>
+  <div id="list" style="display:flex;flex-direction:column;gap:8px"></div>
 </div>
 
 <div id="main">
-<button class="gear" id="gear" title="Ustawienia">⚙️</button>
-<div class="hero" id="hero"></div>
-<div class="cols">
-<div class="card">
-<h3>📰 AKTUALNOŚCI</h3>
-<div id="news" style="display:flex;flex-direction:column;gap:8px"></div>
-</div>
-<div class="card">
-<h3>ℹ️ INFORMACJE</h3>
-<div id="info" style="display:flex;flex-direction:column;gap:6px"></div>
-</div>
-</div>
+  <button class="gear" id="gear" title="Ustawienia">⚙️</button>
+  <div class="hero" id="hero"></div>
+
+  <div class="cols">
+    <div class="card">
+      <h3>📰 AKTUALNOŚCI</h3>
+      <div id="news" style="display:flex;flex-direction:column;gap:8px"></div>
+    </div>
+
+    <div class="card">
+      <h3>ℹ️ INFORMACJE</h3>
+      <div id="info" style="display:flex;flex-direction:column;gap:6px"></div>
+    </div>
+  </div>
 </div>
 
-<div id="modal"><div id="box"></div></div>
+<div id="modal">
+  <div id="box"></div>
+</div>
 
 <script>
 'use strict';
@@ -81,197 +99,364 @@ var DOWNLOAD_URL='';
 var VER='1.0.0';
 
 var GAMES=[
-{id:'brawl',n:'Brawl Arena',ic:'⚔️',col:['#6a3df0','#25409e'],url:BASE+'index.html',tags:['3 vs 3','Showdown','Minigry','Online'],sub:'Gra akcji',d:'Bajkowa gra akcji z widokiem z góry: walki 3 vs 3, Showdown, Brawl Ball, dziesiątki postaci, skiny, karnety, minigry i kreator gier. Graj z botami albo ze znajomymi online.'},
-{id:'s2',n:'Nowa gra',ic:'🚀',soon:1,sub:'Wkrótce'},
-{id:'s3',n:'Nowa gra',ic:'🧩',soon:1,sub:'Wkrótce'}
+ {
+  id:'brawl',
+  n:'Brawl Arena',
+  ic:'⚔️',
+  col:['#6a3df0','#25409e'],
+  url:BASE+'index.html',
+  tags:['3 vs 3','Showdown','Minigry','Online'],
+  sub:'Gra akcji',
+  d:'Bajkowa gra akcji z widokiem z góry: walki 3 vs 3, Showdown, Brawl Ball, dziesiątki postaci, skiny, karnety, minigry i kreator gier. Graj z botami albo ze znajomymi online.'
+ },
+ {id:'s2',n:'Nowa gra',ic:'🚀',soon:1,sub:'Wkrótce'},
+ {id:'s3',n:'Nowa gra',ic:'🧩',soon:1,sub:'Wkrótce'}
 ];
 
 var desk=!!window.launcher;
 var $=function(i){return document.getElementById(i);};
 
-function jget(k,d){try{return JSON.parse(localStorage.getItem(k)||'null')||d;}catch(e){return d;}}
-function jset(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
-function mk(t,css,txt,par){var x=document.createElement(t);if(css)x.style.cssText=css;if(txt!=null)x.textContent=txt;if(par)par.appendChild(x);return x;}
+function jget(k,d){
+ try{return JSON.parse(localStorage.getItem(k)||'null')||d;}
+ catch(e){return d;}
+}
+
+function jset(k,v){
+ try{localStorage.setItem(k,JSON.stringify(v));}
+ catch(e){}
+}
+
+function mk(t,css,txt,par){
+ var x=document.createElement(t);
+ if(css)x.style.cssText=css;
+ if(txt!=null)x.textContent=txt;
+ if(par)par.appendChild(x);
+ return x;
+}
 
 var S=Object.assign({
-fs:0,min:0,tab:0,last:'brawl',
-shake:1,sound:1,animation:'glass-break'
+ fs:0,
+ min:0,
+ tab:0,
+ last:'brawl',
+ shake:1,
+ sound:1,
+ animation:'glass-break'
 },jget('qlSet',{}));
 
 var LP=jget('qlPlayed',{});
-var cur=GAMES.some(function(g){return g.id===S.last&&!g.soon;})?S.last:'brawl';
+
+var cur=GAMES.some(function(g){
+ return g.id===S.last&&!g.soon;
+})?S.last:'brawl';
 
 function saveS(){
-jset('qlSet',S);
-if(desk&&window.launcher.setSettings){
-window.launcher.setSettings({shake:!!S.shake,sound:!!S.sound}).catch(function(){});
-}
+ jset('qlSet',S);
+
+ if(desk&&window.launcher.setSettings){
+  window.launcher.setSettings({
+   animation:'glass-break',
+   shake:!!S.shake,
+   sound:!!S.sound
+  }).catch(function(e){
+   console.error('Nie udało się zapisać ustawień:',e);
+  });
+ }
 }
 
+// Wczytywanie ustawień zapisanych przez aplikację Electron.
 if(desk&&window.launcher.getSettings){
-window.launcher.getSettings().then(function(v){
-if(v){
-S.shake=v.shake===false?0:1;
-S.sound=v.sound===false?0:1;
-S.animation='glass-break';
-saveS();
-}
-}).catch(function(){});
+ window.launcher.getSettings().then(function(settings){
+  if(!settings)return;
+  S.shake=settings.shake===false?0:1;
+  S.sound=settings.sound===false?0:1;
+  S.animation='glass-break';
+  jset('qlSet',S);
+ }).catch(function(e){
+  console.error('Nie udało się pobrać ustawień:',e);
+ });
 }
 
 var dp=null;
+
 window.addEventListener('beforeinstallprompt',function(e){
-e.preventDefault();dp=e;hero();
+ e.preventDefault();
+ dp=e;
+ hero();
 });
 
 function renderList(){
-var L=$('list');L.innerHTML='';
-GAMES.forEach(function(g){
-var d=mk('div','',null,L);
-d.className='gi'+(g.id===cur?' sel':'')+(g.soon?' soon':'');
-var ic=mk('div','background:'+(g.col?'linear-gradient(135deg,'+g.col[0]+','+g.col[1]+')':'rgba(255,255,255,.12)'),g.ic,d);
-ic.className='ic';
-var m=mk('div','',null,d);
-mk('div','',g.n,m).className='nm';
-mk('div','',g.sub||'',m).className='sb';
-if(!g.soon)d.onclick=function(){
-cur=g.id;S.last=g.id;saveS();renderList();hero();
-};
-});
+ var L=$('list');
+ L.innerHTML='';
+
+ GAMES.forEach(function(g){
+  var d=mk('div','',null,L);
+  d.className='gi'+(g.id===cur?' sel':'')+(g.soon?' soon':'');
+
+  var ic=mk(
+   'div',
+   'background:'+(g.col?'linear-gradient(135deg,'+g.col[0]+','+g.col[1]+')':'rgba(255,255,255,.12)'),
+   g.ic,
+   d
+  );
+  ic.className='ic';
+
+  var m=mk('div','',null,d);
+  mk('div','',g.n,m).className='nm';
+  mk('div','',g.sub||'',m).className='sb';
+
+  if(!g.soon){
+   d.onclick=function(){
+    cur=g.id;
+    S.last=g.id;
+    saveS();
+    renderList();
+    hero();
+   };
+  }
+ });
 }
 
 function ago(t){
-if(!t)return 'jeszcze nie grano';
-var m=Math.floor((Date.now()-t)/60000);
-if(m<1)return 'przed chwilą';
-if(m<60)return m+' min temu';
-var h=Math.floor(m/60);
-if(h<24)return h+' godz. temu';
-return new Date(t).toLocaleDateString();
+ if(!t)return 'jeszcze nie grano';
+
+ var m=Math.floor((Date.now()-t)/60000);
+
+ if(m<1)return 'przed chwilą';
+ if(m<60)return m+' min temu';
+
+ var h=Math.floor(m/60);
+ if(h<24)return h+' godz. temu';
+
+ return new Date(t).toLocaleDateString();
 }
 
 function play(g){
-LP[g.id]=Date.now();jset('qlPlayed',LP);
-if(desk)window.launcher.play(g.url,{fs:S.fs,min:S.min});
-else if(S.tab)window.open(g.url,'_blank','noopener');
-else location.href=g.url;
-setTimeout(hero,300);
+ LP[g.id]=Date.now();
+ jset('qlPlayed',LP);
+
+ if(desk){
+  window.launcher.play(g.url,{fs:S.fs,min:S.min});
+ }else if(S.tab){
+  window.open(g.url,'_blank','noopener');
+ }else{
+  location.href=g.url;
+ }
+
+ setTimeout(hero,300);
 }
 
 function hero(){
-var g=GAMES.filter(function(x){return x.id===cur;})[0],H=$('hero');
-H.innerHTML='';
-H.style.background='linear-gradient(135deg,'+g.col[0]+','+g.col[1]+')';
-var t=mk('div','',null,H);t.className='tags';
-g.tags.forEach(function(x){mk('span','',x,t).className='tag';});
-mk('div','',g.n,H).className='big';
-mk('div','',g.d,H).className='desc';
-var r=mk('div','',null,H);r.className='row';
-var p=mk('button','','▶ GRAJ',r);p.className='btn play';p.onclick=function(){play(g);};
-if(!desk){
-var o=mk('button','','↗ Otwórz w nowej karcie',r);
-o.className='btn sec';
-o.onclick=function(){window.open(g.url,'_blank','noopener');};
-if(dp){
-var ib=mk('button','','📲 Zainstaluj jako aplikację',r);
-ib.className='btn sec';
-ib.onclick=function(){dp.prompt();dp=null;hero();};
-}
-if(DOWNLOAD_URL){
-var db=mk('button','','💻 Pobierz na PC',r);
-db.className='btn dl';
-db.onclick=function(){window.open(DOWNLOAD_URL,'_blank','noopener');};
-}
-}
-info(g);
+ var g=GAMES.filter(function(x){
+  return x.id===cur;
+ })[0];
+
+ var H=$('hero');
+ H.innerHTML='';
+ H.style.background='linear-gradient(135deg,'+g.col[0]+','+g.col[1]+')';
+
+ var t=mk('div','',null,H);
+ t.className='tags';
+
+ g.tags.forEach(function(x){
+  mk('span','',x,t).className='tag';
+ });
+
+ mk('div','',g.n,H).className='big';
+ mk('div','',g.d,H).className='desc';
+
+ var r=mk('div','',null,H);
+ r.className='row';
+
+ var p=mk('button','','▶ GRAJ',r);
+ p.className='btn play';
+ p.onclick=function(){play(g);};
+
+ if(!desk){
+  var o=mk('button','','↗ Otwórz w nowej karcie',r);
+  o.className='btn sec';
+  o.onclick=function(){
+   window.open(g.url,'_blank','noopener');
+  };
+
+  if(dp){
+   var ib=mk('button','','📲 Zainstaluj jako aplikację',r);
+   ib.className='btn sec';
+   ib.onclick=function(){
+    dp.prompt();
+    dp=null;
+    hero();
+   };
+  }
+
+  if(DOWNLOAD_URL){
+   var db=mk('button','','💻 Pobierz na PC',r);
+   db.className='btn dl';
+   db.onclick=function(){
+    window.open(DOWNLOAD_URL,'_blank','noopener');
+   };
+  }
+ }
+
+ info(g);
 }
 
 function info(g){
-var I=$('info');I.innerHTML='';
-function kv(a,b,id){
-var d=mk('div','',null,I);d.className='kv';
-mk('span','',a,d);
-var s=mk('span','font-weight:700',b,d);if(id)s.id=id;
-}
-kv('Ostatnio grane',ago(LP[g.id]));
-kv('Serwer','sprawdzam...','qst');
-kv('Wersja launchera',VER);
-kv('Platforma',desk?'Aplikacja na PC':'Przeglądarka');
-if(desk)window.launcher.info().then(function(i){
-kv('Aplikacja','v'+i.version+' • '+i.platform);
-}).catch(function(){});
-var ok=function(v){var e=$('qst');if(e)e.textContent=v?'🟢 online':'🔴 brak połączenia';};
-fetch(g.url,{method:'GET',mode:'no-cors',cache:'no-store'}).then(function(){ok(true);}).catch(function(){ok(false);});
+ var I=$('info');
+ I.innerHTML='';
+
+ function kv(a,b,id){
+  var d=mk('div','',null,I);
+  d.className='kv';
+  mk('span','',a,d);
+
+  var s=mk('span','font-weight:700',b,d);
+  if(id)s.id=id;
+ }
+
+ kv('Ostatnio grane',ago(LP[g.id]));
+ kv('Serwer','sprawdzam...','qst');
+ kv('Wersja launchera',VER);
+ kv('Platforma',desk?'Aplikacja na PC':'Przeglądarka');
+
+ if(desk){
+  window.launcher.info().then(function(i){
+   kv('Aplikacja','v'+i.version+' • '+i.platform);
+  }).catch(function(){});
+ }
+
+ var ok=function(v){
+  var e=$('qst');
+  if(e){
+   e.textContent=v?'🟢 online':'🔴 brak połączenia';
+  }
+ };
+
+ fetch(g.url,{method:'GET',mode:'no-cors',cache:'no-store'})
+  .then(function(){ok(true);})
+  .catch(function(){ok(false);});
 }
 
 var TG={
-new:['NOWE','#4cd964'],
-update:['AKTUALIZACJA','#3b9bff'],
-event:['WYDARZENIE','#ff9a1f'],
-fix:['POPRAWKA','#b46bff']
+ new:['NOWE','#4cd964'],
+ update:['AKTUALIZACJA','#3b9bff'],
+ event:['WYDARZENIE','#ff9a1f'],
+ fix:['POPRAWKA','#b46bff']
 };
 
 function showNews(a){
-var N=$('news');N.innerHTML='';
-if(!a.length){mk('div','opacity:.7;font-size:13px','Brak aktualności.',N);return;}
-a.slice(0,6).forEach(function(x){
-var d=mk('div','border-left-color:'+((TG[x.tag]||TG.update)[1]),null,N);
-d.className='news';
-mk('b','',x.title,d);
-mk('small','',(TG[x.tag]||TG.update)[0]+' • '+(x.created_at?new Date(x.created_at).toLocaleDateString():''),d);
-mk('p','',String(x.body||'').slice(0,400),d);
-});
+ var N=$('news');
+ N.innerHTML='';
+
+ if(!a.length){
+  mk('div','opacity:.7;font-size:13px','Brak aktualności.',N);
+  return;
+ }
+
+ a.slice(0,6).forEach(function(x){
+  var d=mk('div','border-left-color:'+((TG[x.tag]||TG.update)[1]),null,N);
+  d.className='news';
+
+  mk('b','',x.title,d);
+
+  mk(
+   'small',
+   '',
+   (TG[x.tag]||TG.update)[0]+' • '+(x.created_at?new Date(x.created_at).toLocaleDateString():''),
+   d
+  );
+
+  mk('p','',String(x.body||'').slice(0,400),d);
+ });
 }
 
 showNews(jget('qlNews',[]));
 
-fetch(SB_URL+'/rest/v1/news?select=title,body,tag,created_at&order=created_at.desc&limit=6',{
-headers:{apikey:SB_KEY}
-}).then(function(r){return r.ok?r.json():[];})
-.then(function(d){if(Array.isArray(d)&&d.length){jset('qlNews',d);showNews(d);}})
+fetch(
+ SB_URL+'/rest/v1/news?select=title,body,tag,created_at&order=created_at.desc&limit=6',
+ {headers:{apikey:SB_KEY}}
+)
+.then(function(r){
+ return r.ok?r.json():[];
+})
+.then(function(d){
+ if(Array.isArray(d)&&d.length){
+  jset('qlNews',d);
+  showNews(d);
+ }
+})
 .catch(function(){});
 
 function opt(par,label,key,hint){
-var d=mk('div','',null,par);d.className='opt';
-var l=mk('div','',null,d);
-mk('div','',label,l);
-if(hint)mk('small','opacity:.6;font-size:11px',hint,l);
-var s=mk('div','',null,d);
-s.className='sw'+(S[key]?' on':'');
-s.onclick=function(){
-S[key]=S[key]?0:1;
-saveS();
-s.className='sw'+(S[key]?' on':'');
-};
+ var d=mk('div','',null,par);
+ d.className='opt';
+
+ var l=mk('div','',null,d);
+ mk('div','',label,l);
+
+ if(hint){
+  mk('small','opacity:.6;font-size:11px',hint,l);
+ }
+
+ var s=mk('div','',null,d);
+ s.className='sw'+(S[key]?' on':'');
+
+ s.onclick=function(){
+  S[key]=S[key]?0:1;
+  saveS();
+  s.className='sw'+(S[key]?' on':'');
+ };
 }
 
 $('gear').onclick=function(){
-var B=$('box');B.innerHTML='';
-mk('div','font:900 18px "Arial Black",Impact,sans-serif;color:#ffd93b','⚙️ Ustawienia',B);
+ var B=$('box');
+ B.innerHTML='';
 
-if(desk){
-var anim=mk('div','',null,B);anim.className='opt';
-var al=mk('div','',null,anim);
-mk('div','font-weight:700','Styl animacji',al);
-mk('small','opacity:.65;font-size:11px','Efekt przed uruchomieniem gry',al);
-mk('div','font-weight:900;color:#8aff56','💎 Glass Break',anim);
+ mk(
+  'div',
+  'font:900 18px "Arial Black",Impact,sans-serif;color:#ffd93b',
+  '⚙️ Ustawienia',
+  B
+ );
 
-opt(B,'Trzęsienie ekranu','shake');
-opt(B,'Dźwięki animacji','sound');
-opt(B,'Gra w pełnym ekranie','fs','F11 przełącza pełny ekran w trakcie gry');
-opt(B,'Minimalizuj launcher po starcie gry','min');
-}else{
-opt(B,'Otwieraj grę w nowej karcie','tab');
-}
+ if(desk){
+  opt(B,'Gra w pełnym ekranie','fs','F11 przełącza pełny ekran w trakcie gry');
+  opt(B,'Minimalizuj launcher po starcie gry','min');
 
-var c=mk('button','','Zamknij',B);
-c.className='btn sec';
-c.onclick=function(){$('modal').style.display='none';};
-$('modal').style.display='flex';
+  mk(
+   'div',
+   'font-weight:900;color:#8fd8ff;margin-top:8px',
+   'ANIMACJA STARTOWA',
+   B
+  );
+
+  mk(
+   'div',
+   'background:rgba(255,255,255,.07);padding:10px;border-radius:10px',
+   '💥 GLASS BREAK',
+   B
+  );
+
+  opt(B,'Potrząsanie ekranem','shake');
+  opt(B,'Dźwięki animacji','sound');
+
+ }else{
+  opt(B,'Otwieraj grę w nowej karcie','tab');
+ }
+
+ var c=mk('button','','Zamknij',B);
+ c.className='btn sec';
+ c.onclick=function(){
+  $('modal').style.display='none';
+ };
+ 
+ $('modal').style.display='flex';
 };
 
 $('modal').onclick=function(e){
-if(e.target===$('modal'))$('modal').style.display='none';
+ if(e.target===$('modal')){
+  $('modal').style.display='none';
+ }
 };
 
 renderList();
