@@ -62,7 +62,7 @@ function showCodeDialog(){
    ">
     <div style="font-size:35px;margin-bottom:12px">🔐</div>
     <div style="font-size:23px;font-weight:900;letter-spacing:1px">
-     QUOREK ADMIN
+     SECRET CODE???
     </div>
     <div style="font-size:13px;color:#aaa;margin:10px 0 20px">
      Wprowadź kod dostępu
