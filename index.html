@@ -1,4 +1,17 @@
 <!DOCTYPE html>
+<html lang="pl">
+<head>
+<script>
+if (new URLSearchParams(location.search).get("quorekLauncher") === "1") {
+  document.documentElement.classList.add("quorek-launcher");
+}
+</script>
+<style>
+html.quorek-launcher #ldg {
+  display: none !important;
+}
+</style>
+<script src="kbfix.js?v=3"></script>
 <script src="kbfix.js?v=3"></script>
 <html lang="pl">
 <head>
