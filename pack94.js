@@ -47,4 +47,4 @@ trySuper=function(e,ang,rg){
  if(e&&e.tw&&G&&G.tw&&!e.tb&&G.wave<4)return false;
  return _ts.call(this,e,ang,rg);
 };
-})()ę
+})();
