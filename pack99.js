@@ -461,4 +461,5 @@ function addCard(){
  d.onclick=()=>{state='select';show('rkd');tab=0;page=-1;render();};
 }
 if(mg){new MutationObserver(addCard).observe(mg,{childList:true});addCard();}
+ window.__RK={S:S,save:save,TIERS:TIERS,RANKS:RANKS,TH:TH,NR:NR,rankIdx:rankIdx,badge:badge,initRanked:initRanked,refreshBtn:refreshBtn,cheat:cheat};
 })();
